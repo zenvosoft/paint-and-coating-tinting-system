@@ -1,0 +1,13 @@
+{{define "content"}}
+{{$v := .D}}{{$c := .D.Colour}}
+<div class="page-head"><h1>Recipes for {{$c.Code}}</h1><a class="button ghost" href="/colours/{{$c.ID}}">Back</a></div>
+<p>{{template "chip" $c.Target}} {{$c.Target}} in <a href="/bases/{{$v.Base.ID}}">{{$v.Base.Label}}</a>. Colorants with a drawdown: {{$v.Inks}}.</p>
+{{if $v.Failed}}<p class="flash error">{{$v.Failed}}</p>{{end}}
+{{range $i, $o := $v.Options}}<section class="card option"><div class="half"><span style="background:{{$c.Target.Hex}}"></span><span style="background:{{$o.Recipe.Colour.Hex}}"></span></div>
+<div><p class="line">{{template "parts" $o.Parts}} <span class="hint">ml per litre</span></p>
+<p>Expected ΔE <strong>{{printf "%.2f" $o.Recipe.DE}}</strong>{{if $o.Recipe.HasLamp}} in daylight, <strong>{{printf "%.2f" $o.Recipe.LampDE}}</strong> in lamp light{{end}}. Colorant {{num $o.Recipe.Total}} ml and {{printf "%.2f" $o.Recipe.Cost}} per litre.{{if gt $o.Recipe.DE 2.0}} {{badge "warn" "Not a good match"}}{{end}}</p>
+<form method="post" action="/colours/{{$c.ID}}/formula">{{csrf $}}<input type="hidden" name="base_id" value="{{$v.Base.ID}}"><input type="hidden" name="source" value="Calculated, option {{$o.No}}">{{range $o.Fields}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">{{end}}<button type="submit"{{if $i}} class="ghost"{{end}}>Use this recipe</button></form></div></section>
+{{else}}{{if not $v.Failed}}<p class="card empty">No recipe was found.</p>{{end}}{{end}}
+<details class="card"><summary>How it is calculated</summary><p>The program turns the reflectance of the base and of each colorant drawdown into absorption/scattering K/S with the formula of Kubelka and Munk, after a correction for the surface (Saunderson). The K/S of the colorants, times ml per litre, is added to the K/S of the base. A least squares search then finds the amounts of one, two and three colorants that come closest to the target in L*, a*, b*. The list is sorted by ΔE (CIEDE2000), the difference in lamp light, and the number and amount of colorants.</p>
+<p>This single-constant method is good for light and medium colours in white bases. In deep and clear bases it is only a first guess. In every case, tint a sample can, dry it and measure it.</p></details>
+{{end}}

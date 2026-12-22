@@ -1,0 +1,12 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add colour{{else}}Edit colour{{end}}</h1>
+<form method="post">
+{{csrf $}}
+{{formerror .D.F}}
+<section class="card"><div class="form-grid">{{choose .D.F "kind" "Kind" .D.Kinds "required"}}{{input .D.F "code" "Code" "text" "required" "maxlength=40"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}
+{{input .D.F "customer" "Customer, for a match" "text" "maxlength=80"}}{{input .D.F "project" "Project or room" "text" "maxlength=120"}}{{input .D.F "sample" "What was measured" "text" "maxlength=200"}}{{input .D.F "card" "Colour card, for a card colour" "text" "maxlength=80"}}</div></section>
+<section class="card"><h2>Measured colour</h2>{{template "colourfields" .D.F}}
+<p class="hint">Use the reflectance curve when you have it: only with a curve can the program compare the match in daylight and lamp light. L*, a*, b* are for D65 and the 10° observer. Measure a clean, flat, opaque and dry sample.</p></section>
+<section class="card">{{textarea .D.F "notes" "Notes" "maxlength=1000"}}{{if not .D.New}}{{checkbox .D.F "active" "In use"}}{{end}}</section>
+<div class="actions"><button type="submit">Save colour</button><a class="button ghost" href="/colours">Cancel</a></div></form>
+{{end}}

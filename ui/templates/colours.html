@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Colours and matches</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/colours/new">Add colour</a>{{end}}{{if can $ "supervisor"}}<a class="button ghost" href="/colours/import">Import formulas</a>{{end}}</div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Code, name, customer" aria-label="Search"><select name="kind" aria-label="Kind"><option value="">Matches and cards</option>{{range .D.Kinds}}<option value="{{.Value}}"{{if eq .Value $.D.Kind}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Filter</button></form>
+<div class="cards">{{range .D.Rows}}<a class="fan{{if not .Colour.Active}} off{{end}}" href="/colours/{{.Colour.ID}}"><span class="paint" style="background:{{.Colour.Target.Hex}}"></span><span class="text"><strong>{{.Colour.Code}}</strong><span>{{.Colour.Name}}</span><span class="hint">{{if eq .Colour.Kind "match"}}{{.Colour.Customer}}{{else}}{{.Colour.Card}}{{end}}</span>{{if not .Colour.Active}}<span>{{badge "muted" "Not in use"}}</span>{{else if .Bases}}<span class="hint">{{join .Bases "; "}}</span>{{else if .Drafts}}<span>{{badge "warn" "Draft"}}</span>{{else}}<span>{{badge "muted" "No formula"}}</span>{{end}}</span></a>
+{{else}}<p class="card empty">No colours found.</p>{{end}}</div>
+{{pager .D.Pager}}
+<p class="hint">Colours on a screen are only a help to find an entry. Compare the dry paint with the sample in daylight.</p>
+{{end}}

@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>Import formulas</h1>
+<form method="post" enctype="multipart/form-data" class="card narrow left">
+{{csrf $}}
+{{formerror .D}}
+<p>One formula per row, in this order:</p>
+<pre>code,name,card,L*,a*,b*,product,base,formula</pre>
+<p>A formula is written as <code>YOX=1.2 + BLK=0.35</code>, in ml per litre of base.</p>
+<p class="hint">Separate with commas, or with semicolons and decimal commas. A first row that starts with "code" is skipped. Bases and colorants must exist. If one row is wrong, nothing is imported. Imported formulas are approved at once, because the paint supplier has proven them; import only such formulas.</p>
+{{input .D "source" "Source, for example the price list or version" "text" "required" "maxlength=80"}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,.txt"></div>
+{{textarea .D "text" "or paste rows"}}
+<button type="submit">Import</button></form>
+{{end}}

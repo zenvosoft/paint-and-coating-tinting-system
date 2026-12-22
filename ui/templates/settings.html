@@ -1,0 +1,18 @@
+{{define "content"}}
+<h1>Settings</h1>
+<form method="post" class="card narrow left">
+{{csrf $}}
+{{formerror .D}}
+{{input .D "shop" "Shop, for the can label" "text" "maxlength=80"}}
+<h2>Matching</h2>
+{{input .D "match_tol" "Largest ΔE of a trial (CIEDE2000)" "number" "required" "step=any"}}
+{{input .D "k1" "Surface reflection K1" "number" "required" "step=any"}}
+{{input .D "k2" "Inner reflection K2" "number" "required" "step=any"}}
+<p class="hint">K1 = 0.04 and K2 = 0.6 are usual for paint measured with specular included. Use K1 = 0 when it is excluded.</p>
+<h2>Dispensers</h2>
+{{input .D "purge_hours" "Purge at least every, hours" "number" "required" "step=any"}}
+{{input .D "cal_days" "A pump check is valid for, days" "number" "required" "min=1"}}
+{{input .D "cal_tol" "Largest pump error, %" "number" "required" "step=any"}}
+{{checkbox .D "ounces" "Show doses in ounces (Y) and 1/48 shots too"}}
+<button type="submit">Save settings</button></form>
+{{end}}

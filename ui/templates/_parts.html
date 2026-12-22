@@ -1,0 +1,28 @@
+{{define "chip"}}<span class="chip" style="background:{{.Hex}}" title="{{.}}"></span>{{end}}
+
+{{define "dot"}}<span class="ink" style="background:{{.Hex}}"></span>{{end}}
+
+{{define "jobstate"}}{{if eq .State "waiting"}}{{badge "info" .StateText}}{{else if eq .State "tinted"}}{{badge "warn" .StateText}}{{else if eq .State "ready"}}{{badge "good" .StateText}}{{else}}{{badge "muted" .StateText}}{{end}}{{end}}
+
+{{define "formulastate"}}{{if eq .State "approved"}}{{badge "good" "Approved"}}{{else if eq .State "draft"}}{{badge "warn" "Draft"}}{{else if eq .State "replaced"}}{{badge "muted" "Replaced"}}{{else}}{{badge "bad" "Stopped"}}{{end}}{{end}}
+
+{{define "parts"}}{{range $i, $p := .}}<span class="part">{{template "dot" $p.Colorant}} {{$p.Colorant.Code}} <strong>{{$p.AmountText}}</strong></span>{{end}}{{end}}
+
+{{define "graph"}}<svg class="graph" viewBox="0 0 390 186" role="img" aria-label="Reflectance from 400 to 700 nanometres">
+<line class="rule" x1="40" x2="380" y1="10" y2="10"/><line class="rule" x1="40" x2="380" y1="85" y2="85"/><line class="rule" x1="40" x2="380" y1="160" y2="160"/>
+<text class="axis" x="34" y="14" text-anchor="end">100</text><text class="axis" x="34" y="89" text-anchor="end">50</text><text class="axis" x="34" y="164" text-anchor="end">0 %</text>
+<text class="axis" x="40" y="178">400</text><text class="axis" x="210" y="178" text-anchor="middle">550</text><text class="axis" x="380" y="178" text-anchor="end">700 nm</text>
+{{range $i, $l := .Lines}}<polyline class="curve{{if $i}} other{{end}}" points="{{$l}}"/>{{end}}</svg>{{end}}
+
+{{define "colourfields"}}{{textarea . "curve" "Reflectance in %, 400 to 700 nm" "placeholder=16 values each 20 nm, or 31 values each 10 nm"}}
+<div class="form-grid three">{{input . "l" "or L*" "number" "step=any"}}{{input . "a" "a*" "number" "step=any"}}{{input . "b" "b*" "number" "step=any"}}</div>{{end}}
+
+{{define "history"}}
+<details class="card"><summary>History</summary>
+<div class="table-wrap plain"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div></details>
+{{end}}
+
+{{define "ticket"}}<a class="ticket" href="/jobs/{{.Job.ID}}"><span class="side" style="background:{{.Colour.Target.Hex}}"></span><span class="body"><strong>{{.Colour.Label}}</strong><span>{{if eq .Job.State "waiting"}}{{.Job.Left}} of {{end}}{{.Job.Count}} × {{.Job.Size.Label}}</span><span class="hint">{{.Base.Label}}</span><span class="hint">{{.Job.Number}}{{if .Job.Customer}}, {{.Job.Customer}}{{end}}</span>{{if and .Problem (eq .Job.State "waiting")}}<span>{{badge "bad" .Problem}}</span>{{end}}</span></a>{{end}}

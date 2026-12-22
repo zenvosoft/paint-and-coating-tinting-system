@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Colorants</h1>{{if can $ "supervisor"}}<a class="button" href="/colorants/new">Add colorant</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th class="num">Density, g/ml</th><th class="num">VOC, g/L</th><th class="num">Price per litre</th><th>State</th></tr></thead><tbody>{{range .D}}<tr><td>{{template "dot" .}} {{if can $ "supervisor"}}<a href="/colorants/{{.ID}}/edit">{{.Code}}</a>{{else}}{{.Code}}{{end}}</td><td>{{.Name}}</td><td class="num">{{num .Density}}</td><td class="num">{{num .VOC}}</td><td class="num">{{num .Price}}</td><td>{{if .Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No colorants yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

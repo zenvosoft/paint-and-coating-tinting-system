@@ -1,0 +1,14 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add colorant{{else}}Edit colorant{{end}}</h1>
+<form method="post" class="card narrow left">
+{{csrf $}}
+{{formerror .D.F}}
+{{input .D.F "code" "Code" "text" "required" "maxlength=12"}}
+{{input .D.F "name" "Name" "text" "required" "maxlength=60"}}
+{{input .D.F "hex" "Colour on the screen" "color" "required"}}
+{{input .D.F "density" "Density, g/ml" "number" "required" "step=any"}}
+{{input .D.F "voc" "VOC, g/L" "number" "required" "step=any" "min=0"}}
+{{input .D.F "price" "Price per litre" "number" "required" "step=any" "min=0"}}
+{{if not .D.New}}{{checkbox .D.F "active" "In use"}}{{end}}
+<div class="actions"><button type="submit">Save colorant</button><a class="button ghost" href="/colorants">Cancel</a></div></form>
+{{end}}

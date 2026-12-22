@@ -1,0 +1,71 @@
+/* Styles specific to the tinting counter. */
+.chip,.ink{display:inline-block;vertical-align:middle;border:1px solid rgba(0,0,0,.25)}
+.chip{width:1.9rem;height:1.5rem;border-radius:4px}
+.ink{width:.85rem;height:.85rem;border-radius:50%}
+.part{display:inline-block;white-space:nowrap;margin-right:.9rem}
+.nowrap{white-space:nowrap}
+.find label{font-weight:600}
+.find .inline{margin-top:.4rem}
+.find input{flex:1;min-width:12rem}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1rem}
+.lanes>section{background:#e7ecef;border-radius:10px;padding:.8rem}
+.lanes h2{margin:0 0 .6rem;font-size:1.05rem}
+.count{background:#fff;border-radius:99px;padding:0 .55rem;font-size:.9rem}
+.ticket{display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:.6rem;color:var(--text);text-decoration:none}
+.ticket:hover,.fan:hover{border-color:var(--accent)}
+.ticket .side{width:3.2rem;flex:none}
+.ticket .body{display:flex;flex-direction:column;padding:.55rem .8rem;gap:.1rem}
+.tubes{display:flex;flex-wrap:wrap;gap:1rem}
+.tube{display:flex;flex-direction:column;align-items:center;width:4.6rem;text-align:center}
+.glass{width:2.4rem;height:5.5rem;border:2px solid #94a3b8;border-top:0;border-radius:0 0 8px 8px;display:flex;align-items:flex-end;overflow:hidden;background:#f8fafc}
+.glass div{width:100%}
+.tube.low .glass{border-color:var(--bad)}
+.hint.bad{color:var(--bad);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;margin-bottom:1rem}
+.fan{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;color:var(--text);text-decoration:none;display:flex;flex-direction:column}
+.fan .paint{height:110px}
+.fan .text{display:flex;flex-direction:column;padding:.7rem .9rem;gap:.1rem}
+.fan.off{opacity:.6}
+.lead{display:flex;gap:1.25rem;align-items:stretch;flex-wrap:wrap}
+.lead .facts{flex:1 1 260px;margin:0;align-content:start}
+.tile{width:130px;min-height:130px;border-radius:8px;border:1px solid rgba(0,0,0,.2);flex:none}
+.graph{width:360px;max-width:100%;height:auto;align-self:center}
+.rule{stroke:var(--line)}
+.axis{font-size:12px;fill:var(--muted)}
+.curve{fill:none;stroke:var(--accent);stroke-width:3}
+.curve.other{stroke:#94a3b8;stroke-width:1.5}
+.option{display:flex;gap:1.25rem;align-items:center}
+.option p{margin:.3rem 0 .7rem}
+.option .line{font-size:1.15rem}
+.half{display:grid;grid-template-columns:1fr 1fr;width:130px;height:110px;flex:none;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,.2)}
+.doses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-bottom:.8rem}
+.dose{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;padding:0 1rem .8rem}
+.dose .bar{height:14px;margin:0 -1rem .6rem}
+.dose .ml{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.canisters{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:1rem;align-items:start}
+.canister{margin:0}
+.canister h2{margin-top:0;font-size:1.1rem}
+.level{height:16px;border-radius:8px;background:#e2e8f0;overflow:hidden}
+.level div{height:100%}
+.canister details{margin-top:.5rem}
+.canister details form{margin-top:.5rem}
+summary{cursor:pointer;font-weight:600}
+details form{margin-top:.6rem}
+.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.table-wrap.plain{border:0;border-radius:0;margin-bottom:.75rem}
+.plain th,.plain td{padding:.45rem .5rem}
+.entry input:not([type=checkbox]){min-width:5.5rem}
+.entry td:first-child input,.entry select{min-width:10rem}
+tfoot td{font-weight:700;border-top:2px solid var(--line)}
+button.small{padding:.25rem .6rem;font-size:.9rem}
+.notes{white-space:pre-line}
+input[type=color]{height:2.6rem;padding:.2rem;width:6rem}
+pre{background:#eef1f4;padding:.75rem;border-radius:6px;overflow-x:auto}
+.can-label{width:340px;max-width:100%;background:#fff;border:2px solid #111;border-radius:10px;overflow:hidden}
+.can-label .band{height:70px}
+.can-label .in{padding:.8rem 1.1rem}
+.can-label h2{font-size:2rem;margin:0}
+.can-label .name{font-size:1.15rem;margin-top:0}
+.can-label .shop{font-weight:600;margin:0}
+@media (max-width:600px){.option{flex-direction:column;align-items:stretch}.half,.tile{width:100%;height:70px;min-height:70px}}
+@media print{.noprint{display:none!important}.band,.chip,.ink{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

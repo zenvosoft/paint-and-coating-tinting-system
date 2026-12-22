@@ -1,0 +1,9 @@
+{{define "content"}}
+{{$j := .D.Job}}{{$v := .D}}
+<div class="page-head noprint"><h1>Can label {{$j.Number}}</h1><div class="actions"><button type="button" data-print>Print</button><a class="button ghost" href="/jobs/{{$j.ID}}">Back</a></div></div>
+<section class="can-label"><div class="band" style="background:{{$v.Colour.Target.Hex}}"></div><div class="in">{{if $v.Shop}}<p class="shop">{{$v.Shop}}</p>{{end}}
+<h2>{{$v.Colour.Code}}</h2><p class="name">{{$v.Colour.Name}}</p>
+<p>{{$v.Base.Label}}, {{$j.Size.Label}}</p><p>{{template "parts" $v.PerLitre}} ml/L</p>
+<p>{{if $j.Customer}}{{$j.Customer}}<br>{{end}}{{if $v.Colour.Project}}{{$v.Colour.Project}}<br>{{end}}{{$j.Number}}, version {{$v.Formula.No}}, {{date $j.CreatedAt}}</p>
+<p class="hint">Stir well. Mix cans of one wall before use. Tinted paint is made to order.</p></div></section>
+{{end}}

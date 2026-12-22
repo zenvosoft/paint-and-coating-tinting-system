@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Dispensers</h1>{{if can $ "supervisor"}}<a class="button" href="/dispensers/new">Add dispenser</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Dispenser</th><th class="num">Canisters</th><th class="num">Need attention</th><th class="num">Step, ml</th><th>Purged</th><th>State</th></tr></thead><tbody>{{range .D}}<tr><td><a href="/dispensers/{{.Dispenser.ID}}">{{.Dispenser.Label}}</a></td><td class="num">{{len .Canisters}}</td><td class="num">{{.Problems}}</td><td class="num">{{.Dispenser.StepText}}</td><td>{{ago .Dispenser.PurgedAt}}{{if .PurgeDue}} {{badge "bad" "Due"}}{{end}}</td><td>{{if .Dispenser.Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No dispensers yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

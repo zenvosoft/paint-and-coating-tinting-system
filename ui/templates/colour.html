@@ -1,0 +1,16 @@
+{{define "content"}}
+{{$c := .D.Colour}}
+<div class="page-head"><h1>{{$c.Label}}{{if not $c.Active}} {{badge "muted" "Not in use"}}{{end}}</h1>{{if can $ "operator"}}<div class="actions"><a class="button ghost" href="/colours/{{$c.ID}}/formula">Enter a formula</a><a class="button ghost" href="/colours/{{$c.ID}}/edit">Edit</a></div>{{end}}</div>
+<section class="card lead"><div class="tile" style="background:{{$c.Target.Hex}}"></div><dl class="facts">
+{{if $c.Customer}}<dt>Customer</dt><dd>{{$c.Customer}}</dd>{{end}}{{if $c.Project}}<dt>Project</dt><dd>{{$c.Project}}</dd>{{end}}{{if $c.Sample}}<dt>Measured</dt><dd>{{$c.Sample}}</dd>{{end}}{{if $c.Card}}<dt>Colour card</dt><dd>{{$c.Card}}</dd>{{end}}
+<dt>Target</dt><dd>{{$c.Target}}</dd><dt>Added</dt><dd>{{date $c.CreatedAt}}</dd>{{if $c.Notes}}<dt>Notes</dt><dd class="notes">{{$c.Notes}}</dd>{{end}}</dl>{{if .D.Graph.Lines}}{{template "graph" .D.Graph}}{{end}}</section>
+{{if and $c.Active (can $ "operator")}}<form method="get" action="/colours/{{$c.ID}}/calculate" class="card inline"><div class="field"><label for="base">Calculate a recipe in</label><select id="base" name="base" required>{{range .D.Bases}}<option value="{{.Value}}">{{.Label}}</option>{{end}}</select></div><button type="submit">Calculate</button></form>{{end}}
+<h2>Formulas</h2>
+<div class="table-wrap"><table><thead><tr><th>Base</th><th>Version</th><th>Colorant, ml per litre</th><th>Source</th><th>State</th><th></th></tr></thead><tbody>{{range .D.Formulas}}<tr><td>{{.Base.Label}}</td><td class="nowrap"><a href="/formulas/{{.Formula.ID}}">Version {{.Formula.No}}</a></td><td>{{template "parts" .Parts}}</td><td>{{.Formula.Source}}</td><td>{{template "formulastate" .Formula}}</td><td class="nowrap">{{if and (can $ "operator") (or (eq .Formula.State "approved") (eq .Formula.State "draft"))}}<a href="/formulas/{{.Formula.ID}}/job">{{if eq .Formula.State "draft"}}Tint a sample{{else}}Tint{{end}}</a>{{end}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No formula yet.</td></tr>{{end}}</tbody></table></div>
+{{if .D.Shelf}}<h2>Mistints close to this colour</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Can</th><th>Base</th><th class="num">ΔE</th><th>The can is</th></tr></thead><tbody>{{range .D.Shelf}}<tr><td>{{template "chip" .Mistint.Colour}}</td><td><a href="/jobs/{{.Mistint.JobID}}">{{.Mistint.Count}} × {{.Mistint.Size.Label}}</a></td><td>{{.Base.Label}}</td><td class="num">{{printf "%.2f" .DE}}</td><td>{{.Words}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{if .D.Near}}<h2>Similar colours with a formula</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th>Colour</th><th>Customer or card</th><th class="num">ΔE</th><th>It is</th><th>Bases</th></tr></thead><tbody>{{range .D.Near}}<tr><td>{{template "chip" .Colour.Target}}</td><td><a href="/colours/{{.Colour.ID}}">{{.Colour.Label}}</a></td><td>{{.Colour.Customer}}{{.Colour.Card}}</td><td class="num">{{printf "%.2f" .DE}}</td><td>{{.Words}}</td><td>{{range $i, $b := .Bases}}{{if $i}}; {{end}}{{$b.Base.Label}}{{end}}</td></tr>{{end}}</tbody></table></div>
+<p class="hint">ΔE is CIEDE2000 between the targets. Up to 6 colours within 5 units are shown.</p>{{end}}
+{{template "history" .D.History}}
+{{end}}

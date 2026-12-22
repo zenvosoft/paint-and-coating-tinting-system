@@ -1,0 +1,13 @@
+{{define "content"}}
+<div class="page-head"><h1>Tinting counter</h1>{{if can $ "operator"}}<a class="button" href="/colours/new">Match a sample</a>{{end}}</div>
+<form method="get" action="/colours" class="card find"><label for="find">Find a colour, customer or project</label><div class="inline"><input id="find" type="search" name="q" placeholder="Code, name or customer"><button type="submit">Find</button></div></form>
+<div class="lanes">
+<section><h2>To tint <span class="count">{{len .D.Tint}}</span></h2>{{range .D.Tint}}{{template "ticket" .}}{{else}}<p class="hint">Nothing waits.</p>{{end}}</section>
+<section><h2>To shake and check <span class="count">{{len .D.Check}}</span></h2>{{range .D.Check}}{{template "ticket" .}}{{else}}<p class="hint">Nothing waits.</p>{{end}}</section>
+<section><h2>Ready to collect <span class="count">{{len .D.Ready}}</span></h2>{{range .D.Ready}}{{template "ticket" .}}{{else}}<p class="hint">Nothing waits.</p>{{end}}</section>
+</div>
+{{range .D.Dispensers}}<section class="card"><div class="page-head"><h2><a href="/dispensers/{{.Dispenser.ID}}">{{.Dispenser.Label}}</a></h2>{{if .PurgeDue}}{{badge "bad" "Purge due"}}{{else}}<span class="hint">Purged {{ago .Dispenser.PurgedAt}}</span>{{end}}</div>
+<div class="tubes">{{range .Canisters}}<div class="tube{{if or .Problem .Canister.Low}} low{{end}}" title="{{.Colorant.Label}}: {{num .Canister.Level}} of {{num .Canister.Capacity}} ml{{if .Problem}}. {{.Problem}}{{end}}"><div class="glass"><div style="height:{{printf "%.0f" .Canister.Percent}}%;background:{{.Colorant.Hex}}"></div></div><strong>{{.Colorant.Code}}</strong><span class="hint">{{printf "%.0f" .Canister.Level}} ml</span>{{if .Problem}}<span class="hint bad">Check pump</span>{{else if .Canister.Low}}<span class="hint bad">Refill</span>{{end}}</div>{{else}}<p class="hint">No canisters.</p>{{end}}</div></section>
+{{else}}<p class="card empty">No dispenser yet.{{if can $ "supervisor"}} <a href="/dispensers/new">Add a dispenser</a>{{end}}</p>{{end}}
+{{if .D.Shelf}}<p>Mistinted cans on the shelf: <a href="/mistints">{{.D.Shelf}}</a></p>{{end}}
+{{end}}

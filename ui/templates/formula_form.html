@@ -1,0 +1,11 @@
+{{define "content"}}
+<h1>Add formula for {{.D.Colour.Label}}</h1>
+<form method="post" class="card narrow left">
+{{csrf $}}
+{{formerror .D.F}}
+{{choose .D.F "base_id" "Base" .D.Bases "required"}}
+{{input .D.F "source" "Source" "text" "required" "maxlength=80"}}
+<div class="table-wrap plain"><table class="entry"><thead><tr><th>Colorant</th><th>ml per litre</th></tr></thead><tbody>{{range .D.Parts}}{{$p := .}}<tr><td><select name="part_{{.N}}" aria-label="Colorant {{.N}}"><option value="">–</option>{{range $.D.Colorants}}<option value="{{.Value}}"{{if eq .Value $p.Colorant}} selected{{end}}>{{.Label}}</option>{{end}}</select></td><td><input type="number" step="any" min="0" name="amount_{{.N}}" value="{{.Value}}" aria-label="Amount {{.N}}"></td></tr>{{end}}</tbody></table></div>
+<p class="hint">1 US fluid ounce (1Y) per US gallon = 7.8125 ml per litre. 1/48 of it = 0.1628 ml per litre.</p>
+<div class="actions"><button type="submit">Save draft</button><a class="button ghost" href="/colours/{{.D.Colour.ID}}">Cancel</a></div></form>
+{{end}}

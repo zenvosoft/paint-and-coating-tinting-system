@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Bases</h1>{{if can $ "supervisor"}}<a class="button" href="/bases/new">Add base</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Base</th><th class="num">Colorant up to, ml/L</th><th class="num">VOC, g/L</th><th>Cans</th><th>Curve</th><th>State</th></tr></thead><tbody>{{range .D}}<tr><td><a href="/bases/{{.ID}}">{{.Product}}</a></td><td>{{.Depth}}</td><td class="num">{{num .MaxTint}}</td><td class="num">{{num .VOC}}</td><td>{{range $i, $s := .Sizes}}{{if $i}}, {{end}}{{$s.Label}}{{end}}</td><td>{{if .Curve.Zero}}{{badge "muted" "None"}}{{else}}{{badge "good" "Measured"}}{{end}}</td><td>{{if .Active}}{{badge "good" "In use"}}{{else}}{{badge "muted" "Not in use"}}{{end}}</td></tr>{{else}}<tr><td colspan="7" class="empty">No bases yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}
